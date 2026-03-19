@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power IC 自動化設計驗證流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --secondary: #64748b;
+            --analog: #f59e0b;
+            --digital: #3b82f6;
+            --bg: #f1f5f9;
+        }
+        body {
+            background-color: var(--bg);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .flow-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .step-card {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .step-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .connector {
+            width: 3px;
+            height: 30px;
+            background: #cbd5e1;
+            margin-left: 2rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            padding: 0.1rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-analog { background: #fef3c7; color: #92400e; }
+        .badge-digital { background: #dbeafe; color: #1e40af; }
+        .badge-mixed { background: #ede9fe; color: #5b21b6; }
+    </style>
+</head>
+<body class="p-6">
+    <div class="flow-container">
+        <header class="mb-10 border-b pb-6">
+            <h1 class="text-3xl font-black text-slate-800">Power IC Mixed-Signal DV Flow</h1>
+            <p class="text-slate-500 mt-2 font-medium">針對 PMIC / Buck / Boost / LDO 的自動化驗證與數模混合仿真流程</p>
+        </header>
+
+        <!-- Step 1: Planning -->
+        <div class="step-card bg-white rounded-xl p-5 shadow-sm border-l-8 border-amber-500">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-amber-500 text-white flex items-center justify-center font-bold text-xl">01</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-bold text-slate-800">數模混合驗證規劃 (Planning)</h3>
+                        <span class="badge badge-mixed">Mixed-Signal</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">定義數位控制邏輯與類比電源路徑的交互介面 (Interface)。</p>
+                    <div class="flex gap-2 mt-3">
+                        <span class="badge badge-analog">Control Loop Spec</span>
+                        <span class="badge badge-digital">Register Map</span>
+                        <span class="badge badge-mixed">Power Domains</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Step 2: Modeling -->
+        <div class="step-card bg-white rounded-xl p-5 shadow-sm border-l-8 border-blue-500">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-blue-500 text-white flex items-center justify-center font-bold text-xl">02</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-bold text-slate-800">行為模型構建 (Behavioral Modeling)</h3>
+                        <span class="badge badge-analog">Speed Up</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">使用 RNM (實數模型) 替換電晶體級電路，提升仿真速度 100x。</p>
+                    <div class="flex gap-2 mt-3">
+                        <span class="badge badge-analog">SystemVerilog-RNM</span>
+                        <span class="badge badge-analog">Verilog-AMS</span>
+                        <span class="badge badge-digital">UVM TB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Step 3: Execution -->
+        <div class="step-card bg-white rounded-xl p-5 shadow-sm border-l-8 border-indigo-500">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-indigo-500 text-white flex items-center justify-center font-bold text-xl">03</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-bold text-slate-800">數模混合仿真 (AMS Co-Simulation)</h3>
+                        <span class="badge badge-mixed">Automation</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">數位 (VCS/Xcelium) 與 類比 (Spectre/Hspice) 協同運算。</p>
+                    <div class="flex gap-2 mt-3">
+                        <span class="badge badge-mixed">Spice-RTL Co-Sim</span>
+                        <span class="badge badge-digital">UVM Sequences</span>
+                        <span class="badge badge-mixed">ADC/DAC Verification</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Step 4: Power Integrity -->
+        <div class="step-card bg-white rounded-xl p-5 shadow-sm border-l-8 border-emerald-500">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-xl">04</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-bold text-slate-800">低功耗與多電壓域驗證 (LPV)</h3>
+                        <span class="badge badge-mixed">Safety</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">驗證 Isolation, Level Shifter 與 Power Gating 邏輯。</p>
+                    <div class="flex gap-2 mt-3">
+                        <span class="badge badge-digital">UPF / CPF</span>
+                        <span class="badge badge-mixed">Static Checking</span>
+                        <span class="badge badge-mixed">Power State Trans</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- Step 5: Post-Layout -->
+        <div class="step-card bg-white rounded-xl p-5 shadow-sm border-l-8 border-rose-500">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-lg bg-rose-500 text-white flex items-center justify-center font-bold text-xl">05</div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-lg font-bold text-slate-800">後模擬與可靠性 (Post-Layout/Reliability)</h3>
+                        <span class="badge badge-analog">Sign-off</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-1">包含寄生參數 (PEX) 模擬與過溫、過壓保護驗證。</p>
+                    <div class="flex gap-2 mt-3">
+                        <span class="badge badge-analog">Post-Sim (PEX)</span>
+                        <span class="badge badge-mixed">Corner Sweep</span>
+                        <span class="badge badge-mixed">Thermal Protection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-slate-800 text-white p-6 rounded-2xl shadow-lg">
+            <h4 class="font-bold flex items-center gap-2 mb-4">
+                <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM5.884 6.607a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707zm11.314 2.122a1 1 0 01-1.414 1.414l-.707-.707a1 1 0 011.414-1.414l.707.707zm-9.9 2.12a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707zM16.707 18.293a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414l-.707.707zM10 18a1 1 0 100-2v-1a1 1 0 100 2v1z"></path></svg>
+                Power IC 驗證三大核心技術
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-700 p-3 rounded-lg border border-slate-600">
+                    <div class="text-amber-400 font-bold text-sm mb-1">RNM Modeling</div>
+                    <p class="text-xs text-slate-300">將類比電流/電壓量化為 64-bit Real Number，使 UVM 可直接驗證類比行為。</p>
+                </div>
+                <div class="bg-slate-700 p-3 rounded-lg border border-slate-600">
+                    <div class="text-blue-400 font-bold text-sm mb-1">Low Power DV</div>
+                    <p class="text-xs text-slate-300">PMIC 涉及多個電壓開關，需透過 UPF 指令驗證靜態流洩與動態切換邏輯。</p>
+                </div>
+                <div class="bg-slate-700 p-3 rounded-lg border border-slate-600">
+                    <div class="text-emerald-400 font-bold text-sm mb-1">Corner Automation</div>
+                    <p class="text-xs text-slate-300">自動化掃描 PVT (Process, Voltage, Temp) 條件，確保電源在極端環境下的穩定性。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
